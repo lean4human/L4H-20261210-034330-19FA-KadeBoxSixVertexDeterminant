@@ -24,6 +24,30 @@
           "value": "该猜想提出用行列式表示四壁反射的有限六顶点格点模型的配分函数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty conventions make both sides equal to one at M = 0. At M = 1, the prefactor denominator is an empty product and the determinant has one entry.",
+        "correspondence": {
+          "conclusion": "For each admissible input, the box partition function equals Eq. (2.38), with its prefactor and the determinant of the M by M matrix as printed.",
+          "correspondence": "Fin M gives the paper index set from one to M. Finset.Ioi supplies the strict pair ordering, and the transposed difference in the determinant denominator agrees with the printed entry.",
+          "definitions": "The target implements reciprocal line pairs, weights for the six allowed crossing patterns, the four reflecting walls, the arrow configuration sum, the unitarity factor W and both wall traces.",
+          "hypotheses": "All basic complex parameters are nonzero. The two matrix-entry factors and each ordered-pair prefactor factor are nonzero on their respective index ranges.",
+          "reviewer": "site-review-iYUBola2eYg5ILeToFt8_B-I96xhWOs7C5CaWy0DV-E",
+          "scope": "The dissertation proposes the equality for the square box and records it as open. The registration specializes to reflecting walls and q = p. The fixed external disproof has that same scope.",
+          "source_statement": "Dissertation arXiv:2509.03416v1 §2.3 Eq. (2.38), specialized by §2.3.1 Eqs. (2.39)–(2.40b) to reflecting walls and by issue #10444 to q = p."
+        },
+        "dependencies": "The target uses the imported Mathlib complex numbers, determinant and finite operations. The paper supplies the box geometry, local weights, traces and proposed equality. The q = p reading is preregistered separately.",
+        "domains": "The theorem quantifies M over the naturals and p, the four wall parameters and two finite families of spectral parameters over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "84317d8026405f39cfdd332e2728312988caf5050098069430da7258cf5ee2f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7796a27160f583e0a231d7c648f49d530bc2998069eb878fd6adf6e4dd414238"
+        },
+        "nonvacuity": "The fixed result uses M = 1, p = x_1 = 2, y_1 = 3 and all four wall parameters equal to 1. The proof checks all mandatory nonvanishing conditions.",
+        "preparer": "site-publication-d27086cbea05c6095f74d15cc4244909eda6f48a",
+        "reviewer": "site-review-iYUBola2eYg5ILeToFt8_B-I96xhWOs7C5CaWy0DV-E",
+        "source_sha256": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924",
+        "target_digest": "7231b6d5f94ed1ee6803edf353e865082dc469138cfcb1d5d0d19e2a2ff5032c"
+      },
       "source": {
         "authors": [
           "A. Cotellucci",
@@ -35,7 +59,7 @@
         "revision": "d27086cbea05c6095f74d15cc4244909eda6f48a",
         "sha256": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7231b6d5f94ed1ee6803edf353e865082dc469138cfcb1d5d0d19e2a2ff5032c"
     }
   }
