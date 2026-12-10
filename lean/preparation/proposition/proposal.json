@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does Kade and Cotellucci’s determinant identity hold for every box size $M\\in\\mathbb N$ and every choice of complex parameters satisfying the assumptions below? Take the square box with $2M$ horizontal and $2M$ vertical spectral lines and arrow-reflecting walls. The lines carry $x_1,x_1^{-1},\\ldots,x_M,x_M^{-1}$ from top to bottom and $y_1,y_1^{-1},\\ldots,y_M,y_M^{-1}$ from left to right. The partition function $Z_M(x\\mid y)$ sums, over all arrow assignments on the line segments, the product of all crossing and wall weights.",
+      "id": "square-box-and-partition",
+      "lean_fragment": "def KadeBox.rowParam {M : ℕ} (xs : Fin M → K) (r : Fin (2 * M)) : K :=\n  if r.val % 2 = 0 then xs ⟨r.val / 2, by omega⟩ else 1 / xs ⟨r.val / 2, by omega⟩\n\ndef KadeBox.colParam {M : ℕ} (ys : Fin M → K) (s : Fin (2 * M)) : K :=\n  if s.val % 2 = 0 then ys ⟨s.val / 2, by omega⟩ else 1 / ys ⟨s.val / 2, by omega⟩\n\ndef KadeBox.Z (M : ℕ) (p : K) (xs ys : Fin M → K) (ξL ξU ξR ξD : K) : K :=\n  ∑ h : Fin (2 * M) → Fin (2 * M + 1) → KadeBox.HArrow, ∑ v : Fin (2 * M) → Fin (2 * M + 1) → KadeBox.VArrow,\n    (∏ i : Fin M,\n        KadeBox.leftWall p (xs i) ξL (h ⟨2 * i.val, by omega⟩ 0) (h ⟨2 * i.val + 1, by omega⟩ 0) *\n          KadeBox.rightWall p (xs i) ξR (h ⟨2 * i.val, by omega⟩ (Fin.last _))\n            (h ⟨2 * i.val + 1, by omega⟩ (Fin.last _))) *\n      (∏ j : Fin M,\n        KadeBox.topWall p (ys j) ξU (v ⟨2 * j.val, by omega⟩ 0) (v ⟨2 * j.val + 1, by omega⟩ 0) *\n          KadeBox.bottomWall p (ys j) ξD (v ⟨2 * j.val, by omega⟩ (Fin.last _))\n            (v ⟨2 * j.val + 1, by omega⟩ (Fin.last _))) *\n      ∏ r : Fin (2 * M), ∏ s : Fin (2 * M),\n        KadeBox.vertexWeight p (KadeBox.rowParam xs r / KadeBox.colParam ys s)\n          (h r s.castSucc) (h r s.succ) (v s r.castSucc) (v s r.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The crossing weights, with $t$ the horizontal spectral parameter divided by the vertical one, are\n\n$$\na(t)=pt-\\frac{1}{pt},\\qquad b(t)=t-\\frac{1}{t},\\qquad c=p-\\frac{1}{p}.\n$$\n\nOrder the four arrows as left, right, top, bottom, and read their directions in absolute coordinates. Weight $a(t)$ belongs to $(\\rightarrow,\\rightarrow,\\uparrow,\\uparrow)$ and its full reversal. Weight $b(t)$ belongs to $(\\leftarrow,\\leftarrow,\\uparrow,\\uparrow)$ and its full reversal. Weight $c$ belongs to $(\\rightarrow,\\leftarrow,\\uparrow,\\downarrow)$ and its full reversal. All other tuples have zero weight.",
+      "id": "bulk-weights-and-arrows",
+      "lean_fragment": "def KadeBox.a (p t : K) : K := p * t - 1 / (p * t)\n\ndef KadeBox.b (t : K) : K := t - 1 / t\n\ndef KadeBox.c (p : K) : K := p - 1 / p\n\ndef KadeBox.vertexWeight (p t : K) : KadeBox.HArrow → KadeBox.HArrow → KadeBox.VArrow → KadeBox.VArrow → K\n  | .right, .right, .up, .up => KadeBox.a p t\n  | .left, .left, .down, .down => KadeBox.a p t\n  | .left, .left, .up, .up => KadeBox.b t\n  | .right, .right, .down, .down => KadeBox.b t\n  | .right, .left, .up, .down => KadeBox.c p\n  | .left, .right, .down, .up => KadeBox.c p\n  | _, _, _, _ => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a paired horizontal line $x,x^{-1}$, read the arrows at $L,R$ from top to bottom. For a paired vertical line $y,y^{-1}$, read the arrows at $U,D$ from left to right. The wall weights for the listed arrow pairs are as follows. Other pairs have zero weight.\n\n$$\n\\begin{array}{c|cc}\n & \\text{first pair} & \\text{second pair}\\\\ \\hline\n L & (\\rightarrow,\\leftarrow): b(x\\xi_L) & (\\leftarrow,\\rightarrow): b(x/(p\\xi_L))\\\\\n R & (\\leftarrow,\\rightarrow): b(x\\xi_R) & (\\rightarrow,\\leftarrow): b(xp/\\xi_R)\\\\\n U & (\\downarrow,\\uparrow): b(y\\xi_U) & (\\uparrow,\\downarrow): b(yp/\\xi_U)\\\\\n D & (\\uparrow,\\downarrow): b(y\\xi_D) & (\\downarrow,\\uparrow): b(y/(p\\xi_D))\n\\end{array}\n$$",
+      "id": "reflecting-wall-weights",
+      "lean_fragment": "def KadeBox.leftWall (p x ξ : K) : KadeBox.HArrow → KadeBox.HArrow → K\n  | .right, .left => KadeBox.b (x * ξ)\n  | .left, .right => KadeBox.b (x / (p * ξ))\n  | _, _ => 0\n\ndef KadeBox.rightWall (p x ξ : K) : KadeBox.HArrow → KadeBox.HArrow → K\n  | .left, .right => KadeBox.b (x * ξ)\n  | .right, .left => KadeBox.b (x * p / ξ)\n  | _, _ => 0\n\ndef KadeBox.topWall (p y ξ : K) : KadeBox.VArrow → KadeBox.VArrow → K\n  | .down, .up => KadeBox.b (y * ξ)\n  | .up, .down => KadeBox.b (y * p / ξ)\n  | _, _ => 0\n\ndef KadeBox.bottomWall (p y ξ : K) : KadeBox.VArrow → KadeBox.VArrow → K\n  | .up, .down => KadeBox.b (y * ξ)\n  | .down, .up => KadeBox.b (y / (p * ξ))\n  | _, _ => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $q=p$ in the wall weights (2.39) and trace functions (2.40a)–(2.40b), following the convention recorded in TrureTuring issue #10444.",
+      "id": "crossing-parameter-convention",
+      "lean_fragment": "/-- Equation (2.38) for the arrow-reflecting square box, with q interpreted as p. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (p : ℂ) (xs ys : Fin M → ℂ) (ξL ξU ξR ξD : ℂ),\n    p ≠ 0 → ξL ≠ 0 → ξU ≠ 0 → ξR ≠ 0 → ξD ≠ 0 → (∀ i, xs i ≠ 0) → (∀ j, ys j ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W(x,y)&=a(xy)a(1/(xy))a(x/y)a(y/x),\\\\\nF^{LU}(x)&=b(x\\xi_L)b(xp/\\xi_U)+b(x/(p\\xi_L))b(x\\xi_U),\\\\\nF^{DR}(y)&=b(y\\xi_D)b(yp/\\xi_R)+b(y/(p\\xi_D))b(y\\xi_R).",
+      "id": "auxiliary-functions",
+      "lean_fragment": "def KadeBox.W (p x y : K) : K := KadeBox.a p (x * y) * KadeBox.a p (1 / (x * y)) * KadeBox.a p (x / y) * KadeBox.a p (y / x)\n\ndef KadeBox.FLU (p x ξL ξU : K) : K := KadeBox.b (x * ξL) * KadeBox.b (x * p / ξU) + KadeBox.b (x / (p * ξL)) * KadeBox.b (x * ξU)\n\ndef KadeBox.FDR (p y ξD ξR : K) : K := KadeBox.b (y * ξD) * KadeBox.b (y * p / ξR) + KadeBox.b (y / (p * ξD)) * KadeBox.b (y * ξR)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Z_M(x\\mid y)=\n\\frac{\\displaystyle\\prod_{i,j=1}^{M}(x_i/y_j-y_j/x_i)W(x_i,y_j)}\n     {\\displaystyle\\prod_{1\\le i<j\\le M}(x_j/x_i-x_i/x_j)(y_i/y_j-y_j/y_i)}\n\\det\\left[\n\\frac{c^2 a(x_i y_j)a(1/(x_i y_j))F^{LU}(x_i)F^{DR}(y_j)}\n     {(x_j/y_i-y_i/x_j)W(x_i,y_j)}\n\\right]_{i,j=1}^{M}.",
+      "id": "determinant-equality",
+      "lean_fragment": "def KadeBox.formula (M : ℕ) (p : K) (xs ys : Fin M → K) (ξL ξU ξR ξD : K) : K :=\n  (∏ i, ∏ j, (xs i / ys j - ys j / xs i) * KadeBox.W p (xs i) (ys j)) /\n      (∏ i, ∏ j ∈ Finset.Ioi i, (xs j / xs i - xs i / xs j) * (ys i / ys j - ys j / ys i)) *\n    (Matrix.of fun i j => KadeBox.c p ^ 2 * KadeBox.a p (xs i * ys j) * KadeBox.a p (1 / (xs i * ys j)) *\n        KadeBox.FLU p (xs i) ξL ξU * KadeBox.FDR p (ys j) ξD ξR /\n        ((xs j / ys i - ys i / xs j) * KadeBox.W p (xs i) (ys j))).det\n\n/-- Equation (2.38) for the arrow-reflecting square box, with q interpreted as p. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (p : ℂ) (xs ys : Fin M → ℂ) (ξL ξU ξR ξD : ℂ),\n    p ≠ 0 → ξL ≠ 0 → ξU ≠ 0 → ξR ≠ 0 → ξD ≠ 0 → (∀ i, xs i ≠ 0) → (∀ j, ys j ≠ 0) →\n    (∀ i j, xs j / ys i - ys i / xs j ≠ 0) → (∀ i j, KadeBox.W p (xs i) (ys j) ≠ 0) →\n    (∀ i j, i < j → (xs j / xs i - xs i / xs j) * (ys i / ys j - ys j / ys i) ≠ 0) →\n    KadeBox.Z M p xs ys ξL ξU ξR ξD = KadeBox.formula M p xs ys ξL ξU ξR ξD",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $p$, $\\xi_L,\\xi_U,\\xi_R,\\xi_D$ and all $x_i,y_j$ are nonzero complex numbers.",
+      "id": "complex-parameters",
+      "lean_fragment": "  ∀ (M : ℕ) (p : ℂ) (xs ys : Fin M → ℂ) (ξL ξU ξR ξD : ℂ),\n    p ≠ 0 → ξL ≠ 0 → ξU ≠ 0 → ξR ≠ 0 → ξD ≠ 0 → (∀ i, xs i ≠ 0) → (∀ j, ys j ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The printed denominators impose the following further conditions. All indices range from $1$ to $M$.\n\n$$\n\\begin{aligned}\nx_j/y_i-y_i/x_j &\\ne 0 &&\\text{for all }i,j,\\\\\nW(x_i,y_j)&\\ne 0 &&\\text{for all }i,j,\\\\\n(x_j/x_i-x_i/x_j)(y_i/y_j-y_j/y_i)&\\ne 0 &&\\text{for }i<j.\n\\end{aligned}\n$$",
+      "id": "nonzero-domain",
+      "lean_fragment": "  ∀ (M : ℕ) (p : ℂ) (xs ys : Fin M → ℂ) (ξL ξU ξR ξD : ℂ),\n    p ≠ 0 → ξL ≠ 0 → ξU ≠ 0 → ξR ≠ 0 → ξD ≠ 0 → (∀ i, xs i ≠ 0) → (∀ j, ys j ≠ 0) →\n    (∀ i j, xs j / ys i - ys i / xs j ≠ 0) → (∀ i j, KadeBox.W p (xs i) (ys j) ≠ 0) →\n    (∀ i j, i < j → (xs j / xs i - xs i / xs j) * (ys i / ys j - ys j / ys i) ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $M=0$, use the empty products, the empty arrow assignment, and determinant $1$ for the empty matrix.",
+      "id": "zero-size",
+      "lean_fragment": "def KadeBox.Z (M : ℕ) (p : K) (xs ys : Fin M → K) (ξL ξU ξR ξD : K) : K :=\n  ∑ h : Fin (2 * M) → Fin (2 * M + 1) → KadeBox.HArrow, ∑ v : Fin (2 * M) → Fin (2 * M + 1) → KadeBox.VArrow,\n    (∏ i : Fin M,\n        KadeBox.leftWall p (xs i) ξL (h ⟨2 * i.val, by omega⟩ 0) (h ⟨2 * i.val + 1, by omega⟩ 0) *\n          KadeBox.rightWall p (xs i) ξR (h ⟨2 * i.val, by omega⟩ (Fin.last _))\n            (h ⟨2 * i.val + 1, by omega⟩ (Fin.last _))) *\n      (∏ j : Fin M,\n        KadeBox.topWall p (ys j) ξU (v ⟨2 * j.val, by omega⟩ 0) (v ⟨2 * j.val + 1, by omega⟩ 0) *\n          KadeBox.bottomWall p (ys j) ξD (v ⟨2 * j.val, by omega⟩ (Fin.last _))\n            (v ⟨2 * j.val + 1, by omega⟩ (Fin.last _))) *\n      ∏ r : Fin (2 * M), ∏ s : Fin (2 * M),\n        KadeBox.vertexWeight p (KadeBox.rowParam xs r / KadeBox.colParam ys s)\n          (h r s.castSucc) (h r s.succ) (v s r.castSucc) (v s r.succ)\n\ndef KadeBox.W (p x y : K) : K := KadeBox.a p (x * y) * KadeBox.a p (1 / (x * y)) * KadeBox.a p (x / y) * KadeBox.a p (y / x)\n\ndef KadeBox.FLU (p x ξL ξU : K) : K := KadeBox.b (x * ξL) * KadeBox.b (x * p / ξU) + KadeBox.b (x / (p * ξL)) * KadeBox.b (x * ξU)\n\ndef KadeBox.FDR (p y ξD ξR : K) : K := KadeBox.b (y * ξD) * KadeBox.b (y * p / ξR) + KadeBox.b (y / (p * ξD)) * KadeBox.b (y * ξR)\n\ndef KadeBox.formula (M : ℕ) (p : K) (xs ys : Fin M → K) (ξL ξU ξR ξD : K) : K :=\n  (∏ i, ∏ j, (xs i / ys j - ys j / xs i) * KadeBox.W p (xs i) (ys j)) /\n      (∏ i, ∏ j ∈ Finset.Ioi i, (xs j / xs i - xs i / xs j) * (ys i / ys j - ys j / ys i)) *\n    (Matrix.of fun i j => KadeBox.c p ^ 2 * KadeBox.a p (xs i * ys j) * KadeBox.a p (1 / (xs i * ys j)) *\n        KadeBox.FLU p (xs i) ξL ξU * KadeBox.FDR p (ys j) ξD ξR /\n        ((xs j / ys i - ys i / xs j) * KadeBox.W p (xs i) (ys j))).det\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d27086cbea05c6095f74d15cc4244909eda6f48a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies the printed determinant equality over square boxes and admissible complex parameters, using the documented q = p specialization and explicit arrow conventions. The fixed TrureTuring result gives a size-one refutation of this formulation.",
+      "credit": "Moritz Kade presents the conjecture in his 2025 dissertation and credits collaboration with A. Cotellucci. TrureTuring preregistered the q = p reading and formalized its refutation.",
+      "motivation": "Four reflecting walls give a finite six-vertex partition function. A determinant would describe its size dependence and provide a closed expression comparable to familiar partition functions for other boundary conditions.",
+      "statement": "Does Kade and Cotellucci’s determinant identity hold for every box size $M\\in\\mathbb N$ and every choice of complex parameters satisfying the assumptions below? Take the square box with $2M$ horizontal and $2M$ vertical spectral lines and arrow-reflecting walls. The lines carry $x_1,x_1^{-1},\\ldots,x_M,x_M^{-1}$ from top to bottom and $y_1,y_1^{-1},\\ldots,y_M,y_M^{-1}$ from left to right. The partition function $Z_M(x\\mid y)$ sums, over all arrow assignments on the line segments, the product of all crossing and wall weights.\n\nWith $a,b,c$ as below, the first display defines the functions in Kade and Cotellucci’s proposed identity in the second display.\n\n$$\n\\begin{aligned}\nW(x,y)&=a(xy)a(1/(xy))a(x/y)a(y/x),\\\\\nF^{LU}(x)&=b(x\\xi_L)b(xp/\\xi_U)+b(x/(p\\xi_L))b(x\\xi_U),\\\\\nF^{DR}(y)&=b(y\\xi_D)b(yp/\\xi_R)+b(y/(p\\xi_D))b(y\\xi_R).\n\\end{aligned}\n$$\n\n$$\nZ_M(x\\mid y)=\n\\frac{\\displaystyle\\prod_{i,j=1}^{M}(x_i/y_j-y_j/x_i)W(x_i,y_j)}\n     {\\displaystyle\\prod_{1\\le i<j\\le M}(x_j/x_i-x_i/x_j)(y_i/y_j-y_j/y_i)}\n\\det\\left[\n\\frac{c^2 a(x_i y_j)a(1/(x_i y_j))F^{LU}(x_i)F^{DR}(y_j)}\n     {(x_j/y_i-y_i/x_j)W(x_i,y_j)}\n\\right]_{i,j=1}^{M}.\n$$",
+      "title": "Kade–Cotellucci’s determinant conjecture for the arrow-reflecting square-box six-vertex model (q = p)"
+    },
+    "zh": {
+      "contribution": "冻结目标在方盒大小和满足非零条件的复参数上量化论文所印等式，明确给出箭头方向及 q = p 的读法。固定的 TrureTuring 声明给出了该命题在大小为一时的反例。",
+      "credit": "Moritz Kade 在 2025 年博士论文中发表该猜想并注明与 A. Cotellucci 合作所得。TrureTuring 登记 q = p 的读法并形式化了相应否证。",
+      "motivation": "四面反射壁定义了一个有限方盒六顶点模型，猜想试图用行列式表示其配分函数，从而给出适用于各个盒子大小的闭式。",
+      "statement": "对于每个盒子大小 $M\\in\\mathbb N$ 和满足下述假设的所有复参数，Kade 与 Cotellucci 的行列式恒等式是否成立？取四壁均反射箭头的方盒，其中有 $2M$ 条水平谱线与 $2M$ 条竖直谱线。水平谱线从上到下取参数 $x_1,x_1^{-1},\\ldots,x_M,x_M^{-1}$，竖直谱线从左到右取参数 $y_1,y_1^{-1},\\ldots,y_M,y_M^{-1}$。配分函数 $Z_M(x\\mid y)$ 对所有线段箭头配置求和，每种配置的权重为所有交点权重和壁权重之积。\n\n下方第一式用假设中定义的 $a,b,c$ 给出辅助函数，第二式是 Kade 与 Cotellucci 提出的恒等式。\n\n$$\n\\begin{aligned}\nW(x,y)&=a(xy)a(1/(xy))a(x/y)a(y/x),\\\\\nF^{LU}(x)&=b(x\\xi_L)b(xp/\\xi_U)+b(x/(p\\xi_L))b(x\\xi_U),\\\\\nF^{DR}(y)&=b(y\\xi_D)b(yp/\\xi_R)+b(y/(p\\xi_D))b(y\\xi_R).\n\\end{aligned}\n$$\n\n$$\nZ_M(x\\mid y)=\n\\frac{\\displaystyle\\prod_{i,j=1}^{M}(x_i/y_j-y_j/x_i)W(x_i,y_j)}\n     {\\displaystyle\\prod_{1\\le i<j\\le M}(x_j/x_i-x_i/x_j)(y_i/y_j-y_j/y_i)}\n\\det\\left[\n\\frac{c^2 a(x_i y_j)a(1/(x_i y_j))F^{LU}(x_i)F^{DR}(y_j)}\n     {(x_j/y_i-y_i/x_j)W(x_i,y_j)}\n\\right]_{i,j=1}^{M}.\n$$",
+      "title": "Kade–Cotellucci 的反射壁方盒六顶点模型行列式猜想（q = p）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034330-19FA-KadeBoxSixVertexDeterminant",
+  "review_scope": {
+    "boundary_cases": "The empty conventions make both sides equal to one at M = 0. At M = 1, the prefactor denominator is an empty product and the determinant has one entry.",
+    "correspondence": {
+      "conclusion": "For each admissible input, the box partition function equals Eq. (2.38), with its prefactor and the determinant of the M by M matrix as printed.",
+      "correspondence": "Fin M gives the paper index set from one to M. Finset.Ioi supplies the strict pair ordering, and the transposed difference in the determinant denominator agrees with the printed entry.",
+      "definitions": "The target implements reciprocal line pairs, weights for the six allowed crossing patterns, the four reflecting walls, the arrow configuration sum, the unitarity factor W and both wall traces.",
+      "hypotheses": "All basic complex parameters are nonzero. The two matrix-entry factors and each ordered-pair prefactor factor are nonzero on their respective index ranges.",
+      "reviewer": "site-review-iYUBola2eYg5ILeToFt8_B-I96xhWOs7C5CaWy0DV-E",
+      "scope": "The dissertation proposes the equality for the square box and records it as open. The registration specializes to reflecting walls and q = p. The fixed external disproof has that same scope.",
+      "source_statement": "Dissertation arXiv:2509.03416v1 §2.3 Eq. (2.38), specialized by §2.3.1 Eqs. (2.39)–(2.40b) to reflecting walls and by issue #10444 to q = p."
+    },
+    "dependencies": "The target uses the imported Mathlib complex numbers, determinant and finite operations. The paper supplies the box geometry, local weights, traces and proposed equality. The q = p reading is preregistered separately.",
+    "domains": "The theorem quantifies M over the naturals and p, the four wall parameters and two finite families of spectral parameters over the complex numbers.",
+    "nonvacuity": "The fixed result uses M = 1, p = x_1 = 2, y_1 = 3 and all four wall parameters equal to 1. The proof checks all mandatory nonvanishing conditions.",
+    "preparer": "site-publication-d27086cbea05c6095f74d15cc4244909eda6f48a",
+    "reviewer": "site-review-iYUBola2eYg5ILeToFt8_B-I96xhWOs7C5CaWy0DV-E",
+    "source_sha256": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924",
+    "target_digest": "7231b6d5f94ed1ee6803edf353e865082dc469138cfcb1d5d0d19e2a2ff5032c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Cotellucci",
+      "Moritz Kade"
+    ],
+    "locator": "§2.3, Eq. (2.38), printed p. 17 (PDF p. 33). The arrow-reflecting weights and traces are in §2.3.1, Eqs. (2.39)–(2.40b), printed p. 18 (PDF p. 34).",
+    "path": "README.md",
+    "prior_credit": "Moritz Kade’s dissertation presents Eq. (2.38) and the arrow-reflecting weights in §2.3.1. Chapter 1 (printed p. 5) credits the formula to collaboration with A. Cotellucci and cites their work [4]. TrureTuring formalized a counterexample for the reading with q = p and the stated arrow conventions.",
+    "revision": "d27086cbea05c6095f74d15cc4244909eda6f48a",
+    "sha256": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924"
+  },
+  "source_digest": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924",
+  "sources": {
+    "README.md": {
+      "sha256": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen scoped BigOperators\n\ninductive KadeBox.HArrow\n  | left\n  | right\n  deriving DecidableEq\n\ninductive KadeBox.VArrow\n  | up\n  | down\n  deriving DecidableEq\n\ninstance : Fintype KadeBox.HArrow :=\n  ⟨{KadeBox.HArrow.left, KadeBox.HArrow.right}, fun h => by cases h <;> simp⟩\n\ninstance : Fintype KadeBox.VArrow :=\n  ⟨{KadeBox.VArrow.up, KadeBox.VArrow.down}, fun v => by cases v <;> simp⟩\n\nvariable {K : Type*} [Field K]\n\ndef KadeBox.a (p t : K) : K := p * t - 1 / (p * t)\n\ndef KadeBox.b (t : K) : K := t - 1 / t\n\ndef KadeBox.c (p : K) : K := p - 1 / p\n\ndef KadeBox.vertexWeight (p t : K) : KadeBox.HArrow → KadeBox.HArrow → KadeBox.VArrow → KadeBox.VArrow → K\n  | .right, .right, .up, .up => KadeBox.a p t\n  | .left, .left, .down, .down => KadeBox.a p t\n  | .left, .left, .up, .up => KadeBox.b t\n  | .right, .right, .down, .down => KadeBox.b t\n  | .right, .left, .up, .down => KadeBox.c p\n  | .left, .right, .down, .up => KadeBox.c p\n  | _, _, _, _ => 0\n\ndef KadeBox.leftWall (p x ξ : K) : KadeBox.HArrow → KadeBox.HArrow → K\n  | .right, .left => KadeBox.b (x * ξ)\n  | .left, .right => KadeBox.b (x / (p * ξ))\n  | _, _ => 0\n\ndef KadeBox.rightWall (p x ξ : K) : KadeBox.HArrow → KadeBox.HArrow → K\n  | .left, .right => KadeBox.b (x * ξ)\n  | .right, .left => KadeBox.b (x * p / ξ)\n  | _, _ => 0\n\ndef KadeBox.topWall (p y ξ : K) : KadeBox.VArrow → KadeBox.VArrow → K\n  | .down, .up => KadeBox.b (y * ξ)\n  | .up, .down => KadeBox.b (y * p / ξ)\n  | _, _ => 0\n\ndef KadeBox.bottomWall (p y ξ : K) : KadeBox.VArrow → KadeBox.VArrow → K\n  | .up, .down => KadeBox.b (y * ξ)\n  | .down, .up => KadeBox.b (y / (p * ξ))\n  | _, _ => 0\n\ndef KadeBox.rowParam {M : ℕ} (xs : Fin M → K) (r : Fin (2 * M)) : K :=\n  if r.val % 2 = 0 then xs ⟨r.val / 2, by omega⟩ else 1 / xs ⟨r.val / 2, by omega⟩\n\ndef KadeBox.colParam {M : ℕ} (ys : Fin M → K) (s : Fin (2 * M)) : K :=\n  if s.val % 2 = 0 then ys ⟨s.val / 2, by omega⟩ else 1 / ys ⟨s.val / 2, by omega⟩\n\ndef KadeBox.Z (M : ℕ) (p : K) (xs ys : Fin M → K) (ξL ξU ξR ξD : K) : K :=\n  ∑ h : Fin (2 * M) → Fin (2 * M + 1) → KadeBox.HArrow, ∑ v : Fin (2 * M) → Fin (2 * M + 1) → KadeBox.VArrow,\n    (∏ i : Fin M,\n        KadeBox.leftWall p (xs i) ξL (h ⟨2 * i.val, by omega⟩ 0) (h ⟨2 * i.val + 1, by omega⟩ 0) *\n          KadeBox.rightWall p (xs i) ξR (h ⟨2 * i.val, by omega⟩ (Fin.last _))\n            (h ⟨2 * i.val + 1, by omega⟩ (Fin.last _))) *\n      (∏ j : Fin M,\n        KadeBox.topWall p (ys j) ξU (v ⟨2 * j.val, by omega⟩ 0) (v ⟨2 * j.val + 1, by omega⟩ 0) *\n          KadeBox.bottomWall p (ys j) ξD (v ⟨2 * j.val, by omega⟩ (Fin.last _))\n            (v ⟨2 * j.val + 1, by omega⟩ (Fin.last _))) *\n      ∏ r : Fin (2 * M), ∏ s : Fin (2 * M),\n        KadeBox.vertexWeight p (KadeBox.rowParam xs r / KadeBox.colParam ys s)\n          (h r s.castSucc) (h r s.succ) (v s r.castSucc) (v s r.succ)\n\ndef KadeBox.W (p x y : K) : K := KadeBox.a p (x * y) * KadeBox.a p (1 / (x * y)) * KadeBox.a p (x / y) * KadeBox.a p (y / x)\n\ndef KadeBox.FLU (p x ξL ξU : K) : K := KadeBox.b (x * ξL) * KadeBox.b (x * p / ξU) + KadeBox.b (x / (p * ξL)) * KadeBox.b (x * ξU)\n\ndef KadeBox.FDR (p y ξD ξR : K) : K := KadeBox.b (y * ξD) * KadeBox.b (y * p / ξR) + KadeBox.b (y / (p * ξD)) * KadeBox.b (y * ξR)\n\ndef KadeBox.formula (M : ℕ) (p : K) (xs ys : Fin M → K) (ξL ξU ξR ξD : K) : K :=\n  (∏ i, ∏ j, (xs i / ys j - ys j / xs i) * KadeBox.W p (xs i) (ys j)) /\n      (∏ i, ∏ j ∈ Finset.Ioi i, (xs j / xs i - xs i / xs j) * (ys i / ys j - ys j / ys i)) *\n    (Matrix.of fun i j => KadeBox.c p ^ 2 * KadeBox.a p (xs i * ys j) * KadeBox.a p (1 / (xs i * ys j)) *\n        KadeBox.FLU p (xs i) ξL ξU * KadeBox.FDR p (ys j) ξD ξR /\n        ((xs j / ys i - ys i / xs j) * KadeBox.W p (xs i) (ys j))).det\n\n/-- Equation (2.38) for the arrow-reflecting square box, with q interpreted as p. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (p : ℂ) (xs ys : Fin M → ℂ) (ξL ξU ξR ξD : ℂ),\n    p ≠ 0 → ξL ≠ 0 → ξU ≠ 0 → ξR ≠ 0 → ξD ≠ 0 → (∀ i, xs i ≠ 0) → (∀ j, ys j ≠ 0) →\n    (∀ i j, xs j / ys i - ys i / xs j ≠ 0) → (∀ i j, KadeBox.W p (xs i) (ys j) ≠ 0) →\n    (∀ i j, i < j → (xs j / xs i - xs i / xs j) * (ys i / ys j - ys j / ys i) ≠ 0) →\n    KadeBox.Z M p xs ys ξL ξU ξR ξD = KadeBox.formula M p xs ys ξL ξU ξR ξD\n",
+    "state": "preparing",
+    "target_digest": "7231b6d5f94ed1ee6803edf353e865082dc469138cfcb1d5d0d19e2a2ff5032c"
+  },
+  "target_id": "proposition"
+}

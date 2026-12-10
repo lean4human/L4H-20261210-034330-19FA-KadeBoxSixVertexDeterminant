@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For M = 0 the configuration consists of two unique empty functions. At M = 1 each of the two horizontal and two vertical lines has three segments.",
+      "clause": "square-box-and-partition",
+      "conclusion": "Z multiplies the weight of every crossing and the weights at all four walls inside each summand. A shared segment has a single arrow, so adjacent crossings see the same spin.",
+      "definitions": "At positions 2i and 2i+1 the row uses x_i and its reciprocal, and the analogous column uses y_i and its reciprocal. The left and top edges have segment index zero and the right and bottom edges use Fin.last.",
+      "dependencies": "The target uses finite sums and products, the row and column parameter functions, and the four local wall functions and vertexWeight.",
+      "hypotheses": "All spectral parameters are nonzero so line reciprocals and crossing ratios are defined. The four walls have the reflecting weights in the frozen assumptions.",
+      "nonvacuity": "The fixed upstream witness has M = 1, row parameter 2 and column parameter 3, giving a nonempty box within the admissible range.",
+      "quantifiers": "The target ranges over every natural M. Each spectral family has one complex parameter per element of Fin M, and Z sums over every horizontal and every vertical segment assignment.",
+      "scope_and_credit": "Kade defines the box in Eq. (2.25) and the configuration sum in Eqs. (2.2)–(2.4). The determinant proposed with Cotellucci concerns its square specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no crossings when M = 0. Equal line parameters can make the b weight zero, which the local definition allows.",
+      "clause": "bulk-weights-and-arrows",
+      "conclusion": "The corresponding patterns yield pt − 1/(pt), t − 1/t and p − 1/p. All remaining patterns contribute zero to Z.",
+      "definitions": "The tuple order is left, right, top, bottom. The representatives for a, b and c and their complete reversals are the six explicit pattern branches.",
+      "dependencies": "The six cases use HArrow and VArrow and the field operations for a, b and c. Z supplies the crossing ratio.",
+      "hypotheses": "The target assumes nonzero p and nonzero spectral parameters. Products and ratios of these parameters give nonzero inputs to the reciprocals in a, b and c.",
+      "nonvacuity": "The functions genuinely distinguish arrow configurations. For example c is nonzero at the fixed witness p = 2.",
+      "quantifiers": "Every crossing uses the ratio of its horizontal and vertical line parameters, with one assignment of the four incident arrows.",
+      "scope_and_credit": "Eqs. (2.1), (2.4) and (2.12) supply the six types, ratio and weights. The archived figure reading specifies the absolute arrow directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No wall weights occur when M = 0. With M = 1, one reflecting weight from each side appears in a summand.",
+      "clause": "reflecting-wall-weights",
+      "conclusion": "The two listed pairs at each side map to its diagonal reflecting weights. The zero default eliminates configurations that fail the wall ice rule.",
+      "definitions": "The weights read the left and right endpoints top to bottom and the top and bottom endpoints left to right. The eight allowed arrow pairs match the Lean clauses in the same side order.",
+      "dependencies": "The wall functions use b with their own spectral and boundary parameters. Z applies them to the boundary segments selected by index zero and Fin.last.",
+      "hypotheses": "The four wall parameters and p are nonzero. The frozen model substitutes p for q in the terms with a crossing parameter.",
+      "nonvacuity": "All four wall parameters may equal 1 in the fixed M = 1 witness. Opposite arrow directions at any wall still give admissible local patterns.",
+      "quantifiers": "Each wall function applies to every pair of boundary arrows at its own side, using the first spectral variable of that pair.",
+      "scope_and_credit": "Section 2.3.1 and Eq. (2.39) specify the diagonal walls. The diagonal position to absolute-arrow correspondence follows the figure convention recorded in issue #10444.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specialization also applies at M = 0. The sole empty assignment has empty products and uses no wall or trace function.",
+      "clause": "crossing-parameter-convention",
+      "conclusion": "The target tests the determinant identity for the arrow-reflecting reading with q = p across the entire stated domain.",
+      "definitions": "The q = p reading enters the second weight of each diagonal wall and the corresponding term of each trace function.",
+      "dependencies": "The convention is explicit in the Target docstring and instantiated by the p arguments of the wall and trace functions.",
+      "hypotheses": "The nonzero p premise applies to both roles of the crossing parameter under this interpretation.",
+      "nonvacuity": "The fixed declaration supplies an admissible p = 2 with q specialized to it, so this convention permits a nonempty witness.",
+      "quantifiers": "There is a single quantified complex crossing parameter p. Every occurrence of the printed wall and trace parameter q is specialized to this same p.",
+      "scope_and_credit": "Kade prints q in Eqs. (2.39)–(2.40b). The identification with p is credited to the preregistered reading in TrureTuring issue #10444.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M = 0 there are no auxiliary-function factors. At M = 1 the only W term occurs both in the prefactor numerator and in the matrix-entry denominator.",
+      "clause": "auxiliary-functions",
+      "conclusion": "The two trace functions have the same two terms as the printed ones after q = p, with p in the denominator alongside ξ_L or ξ_D and in the numerator alongside x or y for ξ_U or ξ_R.",
+      "definitions": "W contains the four arguments xy, 1/(xy), x/y and y/x. FLU uses the left and upper wall parameters, while FDR uses the lower and right ones.",
+      "dependencies": "The Lean definitions depend on the bulk a and b functions. The determinant uses FLU and FDR at the row and column argument with the indicated wall parameter order.",
+      "hypotheses": "Nonzero spectral, wall and crossing parameters ensure the divisions inside the auxiliary weights are defined. The target also requires W to be nonzero for every indexed pair.",
+      "nonvacuity": "The pinned witness establishes W(2,3) ≠ 0 with p = 2 per the explicit hW in the fixed declaration.",
+      "quantifiers": "W takes a horizontal and a vertical parameter, F^{LU} is evaluated at each row parameter and F^{DR} at each column parameter.",
+      "scope_and_credit": "Eq. (2.29) defines W, and Eqs. (2.35) and (2.40a)–(2.40b) define the traces for the reflecting walls under the stated specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.Ioi enumerates the allowed larger j. For M = 1 that part is empty and the 1 by 1 determinant is its sole entry.",
+      "clause": "determinant-equality",
+      "conclusion": "The prefactor numerator uses x_i/y_j − y_j/x_i, with the indices transposed in the matrix-entry difference. The prefactor denominator keeps y_i/y_j − y_j/y_i. The target concludes Z equals the product of the prefactor and determinant.",
+      "definitions": "Matrix entries use c squared, the two a factors, FLU on row i and FDR on column j. The quotient uses x_j/y_i − y_i/x_j and W(x_i,y_j).",
+      "dependencies": "The formula is built from the local weight functions, W, the two traces, finite products, and Matrix.det.",
+      "hypotheses": "The printed prefactor and matrix-entry denominators are required to be nonzero, together with every parameter used in a reciprocal.",
+      "nonvacuity": "The fixed admissible M = 1 input gives different values of the two sides, as shown by the existing upstream result.",
+      "quantifiers": "Both products of the prefactor and the square determinant are indexed by the size M. The ordered-pair denominator ranges over i < j.",
+      "scope_and_credit": "The positive equality is the conjecture in Eq. (2.38). The separate TrureTuring result gives the negation of this same universal formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar nonzero premises persist at M = 0, while the spectral families are empty. The reciprocal construction applies at each positive size.",
+      "clause": "complex-parameters",
+      "conclusion": "This domain permits every reciprocal in the local weights that uses basic parameter values, and the separate formula restrictions govern the determinant and prefactor denominators.",
+      "definitions": "The wall parameters are assigned individually to the left, upper, right and lower sides. Each spectral family specifies the first parameter in each reciprocal pair.",
+      "dependencies": "The theorem specializes the generic field-valued definitions to ℂ, whose multiplication preserves nonvanishing of the required products.",
+      "hypotheses": "The five scalar parameters have separate nonzero premises, and every member of each spectral family has an indexed nonzero premise.",
+      "nonvacuity": "The fixed witness p = 2, both spectral entries 2 and 3, and four wall parameters all equal to 1 satisfies every basic nonzero premise.",
+      "quantifiers": "For each natural M, the target quantifies over a complex p, four complex wall parameters, and two families of complex spectral parameters on Fin M.",
+      "scope_and_credit": "Chapter 2 takes complex vertex weights and Eq. (2.39) introduces four free wall parameters. The preregistration specifies the admissible complex parameter domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For M = 0 all spectral and index premises are vacuous. At M = 1 the ordered-pair premise is vacuous, and the two entry premises still apply.",
+      "clause": "nonzero-domain",
+      "conclusion": "The formal equality is asserted everywhere the printed rational expression is defined on the stated parameter domain.",
+      "definitions": "In the complex field, nonzero W and nonzero transposed difference imply the product in the entry denominator is nonzero. The ordered product requires each joint factor to be nonzero.",
+      "dependencies": "Field division is total in Lean, so separate nonvanishing premises keep the formula on its intended complex domain.",
+      "hypotheses": "The quantified p and the four wall parameters are each nonzero, and every x_i and y_j is nonzero. The three extra premises match the three lines of the denominator display.",
+      "nonvacuity": "At the registered witness p = x_1 = 2, y_1 = 3 and all ξ equal 1, the entry difference is −5/6 and the fixed proof establishes W ≠ 0.",
+      "quantifiers": "The spectral variables are indexed by Fin M. Independent universal quantifiers cover all i and j in each entry restriction, and the prefactor restriction adds i < j.",
+      "scope_and_credit": "The formulas in Eqs. (2.12) and (2.38)–(2.40b) determine which reciprocals matter. Issue #10444 records the complex, nonvanishing reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conventions apply to the zero-size extension of the finite-box definitions. All positive box sizes remain within the original range.",
+      "clause": "zero-size",
+      "conclusion": "The empty assignment contributes 1 to Z, and the determinant formula is 1/1 times 1. Thus the empty case satisfies the equality.",
+      "definitions": "A product with empty index set is 1, there is exactly one assignment of the arrows on the empty collection of lines, and the determinant on Fin 0 is 1.",
+      "dependencies": "The boundary behavior follows from finite sums over unique empty arrow functions, empty products and Mathlib determinant conventions.",
+      "hypotheses": "The quantification still requires nonzero p and four wall parameters. The spectral and denominator hypotheses quantify over empty types.",
+      "nonvacuity": "The external witness uses size 1, so the vacuous index conditions at size zero do not affect the applicability of the disproof.",
+      "quantifiers": "The outer natural-number quantifier includes M = 0, with each spectral family a function on an empty type.",
+      "scope_and_credit": "The manuscript explicitly supplies the conventional empty-box extension of Eq. (2.38), whose graphical construction describes positive-size boxes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7796a27160f583e0a231d7c648f49d530bc2998069eb878fd6adf6e4dd414238",
+  "repository": "lean4human/L4H-20261210-034330-19FA-KadeBoxSixVertexDeterminant",
+  "reviewer_operation": "site-review-iYUBola2eYg5ILeToFt8_B-I96xhWOs7C5CaWy0DV-E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete frozen square-box statement and assumptions with the dissertation’s Eqs. (2.1)–(2.4), (2.12), (2.25), (2.29) and (2.38)–(2.40b), the preregistered figure and q = p readings, and the explicit Lean definitions. The clauses cover box size, spectral-line order, the configuration sum, every crossing and wall weight, the auxiliary functions, all denominator restrictions, the positive determinant equality and the empty-box convention. Chapter 1 gives the joint conjecture credit and chapter 7 records the original open status. The separately credited TrureTuring disproof addresses exactly the frozen interpretation.",
+  "source_digest": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924",
+  "target_id": "proposition"
+}
