@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034330-19FA-KadeBoxSixVertexDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does Kade and Cotellucci’s determinant identity hold for every box size $M\\in\\mathbb N$ and every choice of complex parameters satisfying the assumptions below? Take the square box with $2M$ horizontal and $2M$ vertical spectral lines and arrow-reflecting walls. The lines carry $x_1,x_1^{-1},\\ldots,x_M,x_M^{-1}$ from top to bottom and $y_1,y_1^{-1},\\ldots,y_M,y_M^{-1}$ from left to right. The partition function $Z_M(x\\mid y)$ sums, over all arrow assignments on the line segments, the product of all crossing and wall weights.\n\nWith $a,b,c$ as below, the first display defines the functions in Kade and Cotellucci’s proposed identity in the second display.\n\n$$\n\\begin{aligned}\nW(x,y)&=a(xy)a(1/(xy))a(x/y)a(y/x),\\\\\nF^{LU}(x)&=b(x\\xi_L)b(xp/\\xi_U)+b(x/(p\\xi_L))b(x\\xi_U),\\\\\nF^{DR}(y)&=b(y\\xi_D)b(yp/\\xi_R)+b(y/(p\\xi_D))b(y\\xi_R).\n\\end{aligned}\n$$\n\n$$\nZ_M(x\\mid y)=\n\\frac{\\displaystyle\\prod_{i,j=1}^{M}(x_i/y_j-y_j/x_i)W(x_i,y_j)}\n     {\\displaystyle\\prod_{1\\le i<j\\le M}(x_j/x_i-x_i/x_j)(y_i/y_j-y_j/y_i)}\n\\det\\left[\n\\frac{c^2 a(x_i y_j)a(1/(x_i y_j))F^{LU}(x_i)F^{DR}(y_j)}\n     {(x_j/y_i-y_i/x_j)W(x_i,y_j)}\n\\right]_{i,j=1}^{M}.\n$$",
+          "title": "Kade–Cotellucci’s determinant conjecture for the arrow-reflecting square-box six-vertex model (q = p)",
+          "value": "The conjecture proposes a finite-size determinant for the partition function of a six-vertex lattice with four reflecting walls."
+        },
+        "zh": {
+          "statement": "对于每个盒子大小 $M\\in\\mathbb N$ 和满足下述假设的所有复参数，Kade 与 Cotellucci 的行列式恒等式是否成立？取四壁均反射箭头的方盒，其中有 $2M$ 条水平谱线与 $2M$ 条竖直谱线。水平谱线从上到下取参数 $x_1,x_1^{-1},\\ldots,x_M,x_M^{-1}$，竖直谱线从左到右取参数 $y_1,y_1^{-1},\\ldots,y_M,y_M^{-1}$。配分函数 $Z_M(x\\mid y)$ 对所有线段箭头配置求和，每种配置的权重为所有交点权重和壁权重之积。\n\n下方第一式用假设中定义的 $a,b,c$ 给出辅助函数，第二式是 Kade 与 Cotellucci 提出的恒等式。\n\n$$\n\\begin{aligned}\nW(x,y)&=a(xy)a(1/(xy))a(x/y)a(y/x),\\\\\nF^{LU}(x)&=b(x\\xi_L)b(xp/\\xi_U)+b(x/(p\\xi_L))b(x\\xi_U),\\\\\nF^{DR}(y)&=b(y\\xi_D)b(yp/\\xi_R)+b(y/(p\\xi_D))b(y\\xi_R).\n\\end{aligned}\n$$\n\n$$\nZ_M(x\\mid y)=\n\\frac{\\displaystyle\\prod_{i,j=1}^{M}(x_i/y_j-y_j/x_i)W(x_i,y_j)}\n     {\\displaystyle\\prod_{1\\le i<j\\le M}(x_j/x_i-x_i/x_j)(y_i/y_j-y_j/y_i)}\n\\det\\left[\n\\frac{c^2 a(x_i y_j)a(1/(x_i y_j))F^{LU}(x_i)F^{DR}(y_j)}\n     {(x_j/y_i-y_i/x_j)W(x_i,y_j)}\n\\right]_{i,j=1}^{M}.\n$$",
+          "title": "Kade–Cotellucci 的反射壁方盒六顶点模型行列式猜想（q = p）",
+          "value": "该猜想提出用行列式表示四壁反射的有限六顶点格点模型的配分函数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Cotellucci",
+          "Moritz Kade"
+        ],
+        "locator": "§2.3, Eq. (2.38), printed p. 17 (PDF p. 33). The arrow-reflecting weights and traces are in §2.3.1, Eqs. (2.39)–(2.40b), printed p. 18 (PDF p. 34).",
+        "path": "README.md",
+        "prior_credit": "Moritz Kade’s dissertation presents Eq. (2.38) and the arrow-reflecting weights in §2.3.1. Chapter 1 (printed p. 5) credits the formula to collaboration with A. Cotellucci and cites their work [4]. TrureTuring formalized a counterexample for the reading with q = p and the stated arrow conventions.",
+        "revision": "d27086cbea05c6095f74d15cc4244909eda6f48a",
+        "sha256": "ec88e47f3c8718a6b0ef2d0a58092af67c532b5c1113bfd366eda751d1348924"
+      },
+      "state": "preparing",
+      "target_digest": "7231b6d5f94ed1ee6803edf353e865082dc469138cfcb1d5d0d19e2a2ff5032c"
+    }
+  }
 }
